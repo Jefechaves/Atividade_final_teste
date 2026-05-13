@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+
+<head>
+
+    <title>Calculadora de Área</title>
+
+    <script>
+
+        function calcularArea(base, altura) {
+            return base * altura;
+        }
+
+        // Função do botão calcular
+        function calcular() {
+            const base = Number(document.getElementById("base").value);
+            const altura = Number(document.getElementById("altura").value);
+
+            const area = calcularArea(base, altura);
+
+            document.getElementById("resultado").innerHTML =
+                "Área: " + area + " m²";
+        }
+
+        // Função de teste simples
+        function testar(nome, fn) {
+            try {
+                fn();
+                return " " + nome + " passou";
+            } catch (erro) {
+                return " " + nome + " falhou: " + erro.message;
+            }
+        }
+
+        // Executa os testes
+        function rodarTestes() {
+            let resultados = [];
+
+            // Teste unitário
+            resultados.push(
+                testar("Teste unitário (2 x 5)", () => {
+                    if (calcularArea(2, 5) !== 10) {
+                        throw new Error("Esperava 10");
+                    }
+                })
+            );
+
+            // Teste de componente 
+            resultados.push(
+                testar("Teste de componente (inputs existem)", () => {
+                    const base = document.getElementById("base");
+                    const altura = document.getElementById("altura");
+
+                    if (!base || !altura) {
+                        throw new Error("Inputs não encontrados");
+                    }
+                })
+            );
+
+            // Exibir resultados
+            document.getElementById("resultadosTestes").innerHTML =
+                resultados.join("<br>");
+        }
+    </script>
+</head>
+
+<body>
+    <h2>Calculadora de Área</h2>
+
+    <input id="base" type="number" placeholder="Base">
+    <input id="altura" type="number" placeholder="Altura">
+    <br><br>
+
+    <button onclick="calcular()">Calcular Área</button>
+    <button onclick="rodarTestes()">Rodar Testes</button>
+
+    <div id="resultado">Área:</div>
+
+    <h3>Resultados dos testes:</h3>
+    <div id="resultadosTestes"></div>
+</body>
+
+</html>
